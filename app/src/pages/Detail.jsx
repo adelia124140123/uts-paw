@@ -20,9 +20,10 @@ export default function Detail() {
     }
 
     const konfirmasiHapus = () => {
-        if (window.confirm(`Hapus '${alat.judul}'?`)) {
-            hapusAlat(alat.id)
-            navigate('/koleksi')
+        if (window.confirm(`Hapus '${alat.judul}'?`)) {  // tanya dulu
+            hapusAlat(alat.id)                           // hapus di server
+                .then(() => navigate('/koleksi'))        // lalu pindah
+                .catch((err) => window.alert(err.message))
         }
     }
 

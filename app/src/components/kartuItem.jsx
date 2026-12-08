@@ -6,7 +6,7 @@ export default function KartuItem({alat}) {
     return (
         <tr className='baris-alat' onClick={() => navigate(`/koleksi/${id}`)}>
             <td>
-                <Link to={`/koleksi/${id}`} onClick={(e) => e.stopPropogation()}>
+                <Link to={`/koleksi/${id}`} onClick={(e) => e.stopPropagation()}>
                 {judul}</Link>
             </td>
             <td>{kategori}</td>

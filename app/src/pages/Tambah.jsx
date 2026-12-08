@@ -19,20 +19,23 @@ export default function Tambah() {
 
     const ubah = (e) => setForm({...form, [e.target.name]: e.target.value })
 
-    const simpan = (e) => {
-        e.preventDefault()
-        if (form.judul.trim() === '') {
+    const simpan = async (e) => {                // async karena menunggu server
+        e.preventDefault()                       // cegah halaman reload
+        if (form.judul.trim() === '') {          // judul kosong?
             setGalat('Judul wajib diisi')
             return
         }
-
-        tambahAlat({
-            ...form,
-            judul: form.judul.trim(),
-            kodeAlat: form.kodeAlat.trim(),
-            jumlah: Number(form.jumlah),
-        })
-        navigate('/koleksi')
+        try {                                    // coba simpan
+            await tambahAlat({
+                ...form,
+                judul: form.judul.trim(),
+                kodeAlat: form.kodeAlat.trim(),
+                jumlah: Number(form.jumlah),     // ubah ke angka
+            })
+            navigate('/koleksi')                 // pindah kalau berhasil
+        } catch (err) {
+            setGalat(err.message)                // tampilkan pesan gagal
+        }
     }
 
     return (
