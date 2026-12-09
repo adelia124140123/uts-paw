@@ -8,6 +8,7 @@ import Tambah from './pages/Tambah.jsx'
 import Statistik from './pages/Statistik.jsx'
 import Tentang from './pages/Tentang.jsx'
 import TidakDitemukan from './pages/TidakDitemukan.jsx'
+import Ringkas from './pages/Ringkas.jsx'
 
 export default function App() {
   return (
@@ -21,6 +22,7 @@ export default function App() {
         <Route path='/statistik' element={<Statistik />} />
         <Route path='/tentang' element={<Tentang />} />
         <Route path='*' element={<TidakDitemukan />} />
+        <Route path='/ringkas' element={<Ringkas />} />
         </Route> 
       </Routes>
     </KoleksiProvider>

@@ -6,6 +6,7 @@ const MENU= [
     {ke: '/koleksi', label: 'Koleksi Alat'},
     {ke: '/tambah', label: 'Tambah Alat'},
     {ke: '/statistik', label: 'Statistik'},
+    {ke: '/ringkas', label: 'Ringkas Catatan'},
     {ke: '/tentang', label: 'Tentang'}
 ]
 
