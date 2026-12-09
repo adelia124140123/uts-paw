@@ -13,3 +13,5 @@ grader/daftar-kelas.json
 __pycache__/
 
 .venv/
+
+.env

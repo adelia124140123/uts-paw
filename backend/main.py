@@ -6,8 +6,10 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 from database import SessionLocal
 from models import Item, Kategori
+from ai import router as ai_router
 
 app = FastAPI(title="API Inventaris Lab")
+app.include_router(ai_router)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173"],
